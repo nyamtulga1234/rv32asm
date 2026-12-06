@@ -39,6 +39,8 @@ python3 rvasm.py prog.s -o out.bin --no-lst
 | `tests/test_errors.py`, `tests/errors/*.s` | 검증 3 |
 | `tests/emulate.py` | 검증 4 |
 | `tests/run_all.sh` | 전부 실행 |
+| `assemble_demo.bat` | (Windows) 예제 1·4 를 어셈블하는 배치 파일 (동영상에서 사용) |
+| `demo/rv32asm_demo.mp4` | 동작 동영상 |
 | `docs/DESIGN.md` | 어셈블러 동작 상세 |
 | `docs/VERIFICATION.md` | 검증 과정, 발견한 문제와 수정 내역, CPUlator 확인 방법 |
 | `docs/RESULTS.md` | 검증 결과 (실행 로그) |
@@ -60,8 +62,11 @@ python3 rvasm.py prog.s -o out.bin --no-lst
 
 ## 동작 동영상
 
-[demo/rv32asm_demo.mp4](demo/rv32asm_demo.mp4) (3분 25초) — 예제 1(스톱워치: KEY0 시작/정지, KEY1 리셋)과
-예제 4(명령 해석기: `HELP`, `LED 0x155`, `HEX 123456`, `SW`, `TIMER 500`)의 `.bin` 을 CPUlator 에 로드해 실행하는 과정.
+[demo/rv32asm_demo.mp4](demo/rv32asm_demo.mp4) (3분 47초)
+1. `assemble_demo.bat` 실행 — `python rvasm.py examples\asm_example1.s`, `python rvasm.py examples\asm_example4.s` 로
+   `asm_example1.bin` (716 B), `asm_example4.bin` (2380 B) 생성
+2. 예제 1 (스톱워치): `.bin` 을 CPUlator 에 로드 → pc=0x10000 → 실행, KEY0 시작/정지, KEY1 리셋
+3. 예제 4 (명령 해석기): `.bin` 로드 → 실행, `HELP`, `LED 0x155`, `HEX 123456`, `SW`, `TIMER 500`
 
 ## CPUlator 에서 실행하기
 
