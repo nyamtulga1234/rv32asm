@@ -95,7 +95,7 @@ mtime(0xFF202100), VGA 픽셀 버퍼 컨트롤러(Buffer/Backbuffer/Status.S, sw
 
 ### 내 .bin 실행
 1. <https://cpulator.01xz.net/?sys=rv32-de10-lite>
-2. **Memory** 창 → 사이드바 → 주소 `10000` → **Load from file** (raw) → `examples/asm_example1.bin`
+2. 상단 **File → Load/Save Memory...** → Format **Raw** → Start address `10000` → **Load from file ...** → `examples/asm_example1.bin`
 3. **Registers** 창에서 `pc` = `00010000` → **Continue (F3)**
 4. 예제 1: KEY0 을 눌렀다 떼면 HEX 가 흐름, 다시 누르면 정지, KEY1 리셋 / 예제 4: JTAG UART 창을 클릭하고 `HELP`, `LED 0x155`, `TIMER 500` 입력
 

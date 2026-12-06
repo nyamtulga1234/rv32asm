@@ -19,7 +19,7 @@ python3 rvasm.py prog.s -o out.bin --no-lst
 | 2. 프로그램 전체 | 예제 7개를 LLVM(`llvm-mc`+`ld.lld`)으로 따로 빌드해 `.bin` 바이트 비교 | **7/7 일치** |
 | 3. 오류 검출 | 잘못된 소스 18종 → 오류 메시지 + `.bin` 미생성 확인 | **18/18 통과** |
 | 4. 실행 | `.bin` 을 Unicorn CPU 에뮬레이터 + DE10-Lite 장치 모델에서 실행 (예제 4개 + 21쪽 예제) | 검사 **40/40 통과** |
-| 5. CPUlator | 2개 예제를 CPUlator 에 로드해 실행 (동영상) | 동영상 링크 참조 |
+| 5. CPUlator | 예제 1(스톱워치)·예제 4(명령 해석기)의 `.bin` 을 CPUlator 에 로드해 실행 | [동영상](demo/rv32asm_demo.mp4) |
 
 과제 문서 19쪽 리스팅의 기계어(`00040137 00010113 FF2002B7 …`)와도 한 줄씩 같다
 (`examples/slide19_listing.lst`). 자세한 내용: [검증 과정](docs/VERIFICATION.md) · [검증 결과](docs/RESULTS.md).
@@ -58,10 +58,15 @@ python3 rvasm.py prog.s -o out.bin --no-lst
 - **오류**: 미정의/중복 라벨, 즉시값·분기·jal 범위 초과, 홀수 오프셋, 잘못된 레지스터·피연산자 개수,
   알 수 없는 명령/지시어, .bss 의 값 지시어 등. **오류가 하나라도 있으면 `.bin` 을 만들지 않는다.**
 
+## 동작 동영상
+
+[demo/rv32asm_demo.mp4](demo/rv32asm_demo.mp4) (3분 25초) — 예제 1(스톱워치: KEY0 시작/정지, KEY1 리셋)과
+예제 4(명령 해석기: `HELP`, `LED 0x155`, `HEX 123456`, `SW`, `TIMER 500`)의 `.bin` 을 CPUlator 에 로드해 실행하는 과정.
+
 ## CPUlator 에서 실행하기
 
 1. <https://cpulator.01xz.net/?sys=rv32-de10-lite> 접속
-2. **Memory** 창 → 사이드바에서 시작 주소 `0x00010000` 입력 → **Load from file** → 형식 raw → `examples/asm_exampleN.bin` 선택
+2. 상단 **File → Load/Save Memory...** → Format **Raw** (기본값 Text 가 아님에 주의) → Start address `10000` → **Load from file ...** → `examples/asm_exampleN.bin` 선택
 3. **Registers** 창에서 `pc` 를 `0x00010000` 으로 설정 → **Continue**
 4. Disassembly 창의 기계어를 `examples/asm_exampleN.lst` 와 비교
 
